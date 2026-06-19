@@ -88,8 +88,13 @@ const partialPipelinePrompt = await pipelinePrompt.partial({
   company_name: '星航科技',
   team_name: '数据智能平台组',
   manager_name: '刘总',
+  company_values: '专业、严谨、有温度',
+  tone: '专业、严谨、有温度'
 })
 
+/**
+ * 格式化 Prompt
+ */
 const prompt = await partialPipelinePrompt.format({
   week_range: '2025-03-10 ~ 2025-03-16',
   team_goal: '完成用户画像服务的灰度上线，并验证核心指标是否达标。',
@@ -97,9 +102,20 @@ const prompt = await partialPipelinePrompt.format({
     '- 阿兵：完成用户画像服务的 Canary 发布与回滚脚本优化，提交 27 次，相关任务：DATA-321 / DATA-335\n' +
     '- 小李：接入埋点数据，打通埋点 → Kafka → DWD → 画像服务的全链路，提交 22 次\n' +
     '- 小赵：完善画像服务的告警与Dashboard，新增 8 个告警规则，提交 15 次\n' +
-    '- 小周：配合产品输出 A/B 实验报表，支持 3 条对外汇报用数据',
-  company_values: '专业、严谨、有温度',
-  tone: '专业、严谨、有温度'
+    '- 小周：配合产品输出 A/B 实验报表，支持 3 条对外汇报用数据'
+})
+
+const prompt1 = await partialPipelinePrompt.format({
+  week_range: '2025-02-17 ~ 2025-02-23',
+  team_goal: '打通 CI/CD 可观测链路，并推动落地到核心服务。',
+  dev_activities:
+      '- 阿俊：完成流水线执行数据的链路追踪接入\n' +
+      '- 小白：梳理核心服务发布流程，补齐变更记录\n' +
+      '- 小七：研发发布回滚一键脚本 PoC 版本',
 })
 
 console.log('Partial PipelinePromptTemplate 组合后的 Prompt: \n', prompt);
+
+console.log('--------------------------------');
+
+console.log('Partial PipelinePromptTemplate 组合后的 Prompt1: \n', prompt1);
